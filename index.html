@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>共同知識：人類群體協作與遞迴心智的隱藏規則</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-muted: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fce8e6;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts (Non-Latin first per design_foundation.md) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --hairline-rule: 1px solid var(--outline-variant);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 2.6vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.025rem, 1rem + 0.15vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .dossier-meta-zh {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Typography */
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--secondary);
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.28;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--secondary);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .prose p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+    .term-badge {
+      display: inline-block;
+      background-color: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-weight: 600;
+      font-size: 0.875em;
+      padding: 0 var(--space-xs);
+      border-radius: var(--badge-radius);
+    }
+    .term-slate {
+      display: inline-block;
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 0.875em;
+      padding: 0 var(--space-xs);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Figures & Cards */
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-tight {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .stat-label {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Hero Executive Strip & TOC */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--hairline-rule);
+      border-bottom: var(--hairline-rule);
+      margin-top: var(--space-lg);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Buttons & Controls */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-muted);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-active:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-gold {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background-color: var(--tertiary-soft);
+    }
+
+    /* Asymmetric Editorial Grid for Prose + Visual/Lab */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .editorial-split-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Container queries for interactive modules */
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+    .lab-two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    @container (min-width: 680px) {
+      .lab-two-col {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        align-items: start;
+      }
+    }
+
+    /* Lab 1: Topology SVG & Status */
+    .svg-stage {
+      width: 100%;
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .epistemic-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline-rule);
+      font-size: 0.9375rem;
+      gap: var(--space-sm);
+    }
+    .epistemic-row:last-child {
+      border-bottom: none;
+    }
+    .status-tag {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
+    }
+    .status-yes {
+      background-color: var(--positive-soft);
+      color: var(--positive);
+    }
+    .status-no {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .status-alert {
+      background-color: var(--error-soft);
+      color: var(--error);
+    }
+    .status-gold {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .meter-track {
+      height: 10px;
+      width: 100%;
+      background-color: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin: var(--space-xs) 0;
+    }
+    .meter-fill {
+      height: 100%;
+      background-color: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Lab 2: Recursive Depth & Puzzles */
+    .sentence-box {
+      background-color: var(--background);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      margin: var(--space-md) 0;
+    }
+    .verb-pill {
+      display: inline-block;
+      background-color: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-weight: 700;
+      padding: 0 var(--space-xs);
+      border-radius: var(--badge-radius);
+      margin: 0 1px;
+    }
+    .memory-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .mono-code {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      overflow-x: auto;
+    }
+
+    /* Cheryl's Birthday Matrix */
+    .cheryl-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .date-cell {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .date-cell.eliminated {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+      opacity: 0.42;
+    }
+    .date-cell.winner {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+      font-weight: 700;
+    }
+    .date-cell-empty {
+      background-color: transparent;
+      border: 1px dashed var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: 0.8rem;
+      cursor: default;
+      opacity: 0.5;
+    }
+
+    /* Spinach Table Seats */
+    .seat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .seat-card {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      background-color: var(--background);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .seat-card.has-spinach {
+      border-color: var(--data-3);
+      background-color: var(--positive-soft);
+    }
+    .seat-card.wiped {
+      border-color: var(--outline);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Inputs */
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin: var(--space-md) 0;
+    }
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .num-input {
+      min-height: 44px;
+      width: 110px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .range-input {
+      min-height: 44px;
+      width: 220px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      background-color: var(--surface-container-low);
+    }
+    .briefing-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container);
+    }
+    .briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-rule);
+      vertical-align: top;
+    }
+    .briefing-table .num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Lab 4: Speech Comparison Columns */
+    .speech-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .speech-panel {
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--background);
+    }
+    .speech-panel.active-panel {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 1px var(--secondary);
+      background-color: var(--surface-container-low);
+    }
+
+    /* Metaphor Lexicon Grid */
+    .lexicon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .editorial-split,
+      .editorial-split-reverse {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .cheryl-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .range-input {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO DOSSIER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">COGNITIVE DOSSIER</span>
+          <span class="dossier-meta">PINKER · COMMON KNOWLEDGE</span>
+        </div>
+        <span class="dossier-meta-zh">認知科學 × 賽局理論 × 社會協作邏輯導讀</span>
+      </div>
+
+      <h1 class="display-title">當每個人都知道每個人都知道：<br>《共同知識》與人類群體協作的隱藏規則</h1>
+      <p class="standfirst">
+        從〈國王的新衣〉、謝麗爾的生日謎題，到金融擠兌、非暴力抗爭與「看破不說破」的社交禮儀——史迪芬・平克如何以「遞迴心智化」解開人類合作與沉默的底層法則。
+      </p>
+
+      <div class="kpi-grid">
+        <article class="figure-card-tight">
+          <div class="index-num">01 · COGNITIVE CEILING</div>
+          <div class="stat-value">4 層上限</div>
+          <p class="stat-label">成人大腦能穩定處理「他認為她知道他以為……」的遞迴心智極限，進入第 5 層即大幅崩潰（金德曼與鄧巴實驗）。</p>
+        </article>
+        <article class="figure-card-tight">
+          <div class="index-num">02 · COORDINATION LIFT</div>
+          <div class="stat-value">&lt;20% → &gt;80%</div>
+          <p class="stat-label">平克團隊線上獵鹿賽局實驗：僅具個別知識時協作率低於兩成；當資訊透過公開廣播成為共同知識，協作率躍升至八成以上。</p>
+        </article>
+        <article class="figure-card-tight">
+          <div class="index-num">03 · CIVIC MOBILIZATION</div>
+          <div class="stat-value">51% vs 25%</div>
+          <p class="stat-label">二十世紀下半葉政治抗爭成功率對比：依賴共同知識串聯的非暴力公民抗爭，成功率是暴力抗爭的兩倍以上（契諾維斯統計）。</p>
+        </article>
+      </div>
+
+      <nav class="toc-strip" aria-label="章節導覽">
+        <a class="toc-link" href="#sec-topology"><span class="index-num">01</span> 認知幾何與共同知識</a>
+        <a class="toc-link" href="#sec-recursion"><span class="index-num">02</span> 遞迴極限與三大謎題</a>
+        <a class="toc-link" href="#sec-coordination"><span class="index-num">03</span> 聚焦點、泡沫與公審</a>
+        <a class="toc-link" href="#sec-hypocrisy"><span class="index-num">04</span> 理性的虛偽與間接言談</a>
+        <a class="toc-link" href="#sec-lexicon"><span class="index-num">05</span> 概念隱喻對照表</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 01: COGNITIVE GEOMETRY -->
+    <section id="sec-topology" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 01</span>
+          <span class="dossier-meta">EPISTEMIC TOPOLOGY</span>
+        </div>
+        <span class="dossier-meta-zh">認知幾何學：視線閉合如何引爆協同行動</span>
+      </div>
+
+      <h2 class="section-heading">「大家都知道」不等於「共同知識」：唯有視線連成封閉網格，合作才不會落空</h2>
+      <p class="section-deck">
+        日常英語常把「公開的祕密」稱作 common knowledge，但在賽局理論與哲學中，兩者幾乎相反。差別不在於多少人知道事實，而在於我們是否知道「對方也知道我們知道」。
+      </p>
+
+      <div class="editorial-split">
+        <div class="prose">
+          <p>
+            安徒生童話〈國王的新衣〉揭露了一個關鍵的邏輯區辨：當小男孩還沒開口前，街上每一位百姓都已經看見國王赤身裸體，這叫做<span class="term-slate">個別知識（Private Knowledge）</span>。儘管幾乎人人心知肚明，卻沒有人敢當眾嘲笑，因為沒有人能確定身旁鄰居是否也察覺異狀，更怕自己出頭後被當成「不聰明」的異類。
+          </p>
+          <p>
+            即便雙方各自看見事件，甚至偷偷從門縫察覺對方也在看，仍只構成有限層數的<span class="term-slate">交錯知識（Reciprocal Knowledge）</span>。經濟學家魯賓斯坦在一九八九年提出的「電子郵件賽局」證明：只要通訊有極微小的遺失風險，就算雙方來回確認十次、一百次「我收到你的訊息了」，依然只構成近似共同知識，在關鍵時刻仍會因為擔心最後一封確認信沒送達而退縮。
+          </p>
+          <p>
+            唯有當某個事件具有<span class="term-badge">不證自明（Self-Evidence）</span>的公開性——例如小男孩當眾喊破真相、市場廣播響起、或群眾在廣場彼此對視——每個觀察者的視線才會與事件連成閉合的三角形與多邊形網格。此時大腦不必費力推算無窮迴圈，就能直接跳躍到「下面全都是烏龜」的<span class="term-badge">共同知識</span>，讓協同行動瞬間爆發。
+          </p>
+          <div class="aside-box" style="margin-top: var(--space-lg);">
+            <div class="aside-title">互利共生 vs. 互惠利他：為何合作失敗往往不是因為自私？</div>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              演化心理學過去多聚焦「囚徒困境」與互惠利他（我幫你理毛、你幫我理毛，提防對方背叛）。但平克指出，人類社會另一半本質是如同牛椋鳥與斑馬的「互利共生」協調賽局：就像約咖啡廳或兩人搬沙發，沒有剝削動機，真正的障礙純粹是認知不同步——只要缺少共同知識，雙方即使目標一致仍會雙雙撲空。
+            </p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE LAB 1 -->
+        <div class="figure-card lab-wrapper" aria-labelledby="lab1-title">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <span class="index-num">INTERACTIVE FIG. 01</span>
+              <h3 id="lab1-title" style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); font-size: 1.25rem;">知識拓撲與「熱狗堡獵鹿實驗」模擬器</h3>
+            </div>
+            <div class="btn-group" role="group" aria-label="情境切換">
+              <button type="button" class="btn btn-active" id="btn-scene-hotdog" onclick="setTopologyScene('hotdog')">雙人獵鹿（肉販 × 烘焙師）</button>
+              <button type="button" class="btn" id="btn-scene-plaza" onclick="setTopologyScene('plaza')">五人廣場（窗簾 vs 公開）</button>
+            </div>
+          </div>
+
+          <div class="btn-group" style="margin: var(--space-md) 0;" role="group" aria-label="知識層級選擇">
+            <button type="button" class="btn" id="btn-lvl-1" onclick="setTopologyLevel(1)">1. 個別知識</button>
+            <button type="button" class="btn" id="btn-lvl-2" onclick="setTopologyLevel(2)">2. 二級覺察</button>
+            <button type="button" class="btn" id="btn-lvl-3" onclick="setTopologyLevel(3)">3. 三級交錯</button>
+            <button type="button" class="btn btn-active" id="btn-lvl-4" onclick="setTopologyLevel(4)">∞ 公開共同知識</button>
+          </div>
+
+          <div class="lab-two-col">
+            <div class="svg-stage">
+              <svg id="topology-svg" viewBox="0 0 420 290" role="img" aria-label="知識層級與視線拓撲圖">
+                <title>知識拓撲視線連線示意圖</title>
+              </svg>
+            </div>
+
+            <div>
+              <div style="border-top: var(--section-rule); padding-top: var(--space-sm);">
+                <div class="index-num" id="topo-code">LEVEL ∞ · COMMON KNOWLEDGE</div>
+                <h4 id="topo-heading" style="margin: var(--space-xs) 0; font-size: 1.05rem;">市場擴音器廣播熱狗堡漲價</h4>
+                <p id="topo-desc" style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0 0 var(--space-md) 0;">
+                  雙方同時聽見公開廣播，也聽見對方都在現場。不證自明事件使認知網路完全閉合。
+                </p>
+              </div>
+
+              <div id="topo-epistemic-list"></div>
+
+              <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--hairline-rule);">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600;">
+                  <span>實驗室真實協作比例（平克團隊，2014）</span>
+                  <span id="topo-rate-text" style="font-family: var(--font-label); color: var(--secondary);">&gt;80%</span>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill" id="topo-rate-bar" style="width: 84%;"></div>
+                </div>
+                <div id="topo-outcome" style="font-size: 0.85rem; color: var(--on-surface); margin-top: var(--space-xs); font-weight: 500;">
+                  策略結果：雙方大膽合作生產熱狗堡，成功獲取高額雙贏報酬（整體實驗達理論最高報酬之 85%）。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: RECURSIVE MENTALIZING & PUZZLES -->
+    <section id="sec-recursion" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 02</span>
+          <span class="dossier-meta">RECURSIVE MENTALIZING</span>
+        </div>
+        <span class="dossier-meta-zh">遞迴心智化的認知架構與經典邏輯驗證</span>
+      </div>
+
+      <h2 class="section-heading">人腦只能裝進 4 層俄羅斯娃娃，卻用「組塊」與「公開性」繞過硬體瓶頸</h2>
+      <p class="section-deck">
+        如果共同知識理論上需要「我知道你知道我知道……」的無限延伸，大腦容量有限的凡夫俗子如何辦到？認知實驗揭露了大腦的極限與捷徑。
+      </p>
+
+      <!-- Lab 2A: Recursive Depth Stepper -->
+      <div class="figure-card lab-wrapper" style="margin-bottom: var(--space-xl);" aria-labelledby="lab2a-title">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+          <div>
+            <span class="index-num">INTERACTIVE FIG. 02A</span>
+            <h3 id="lab2a-title" style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); font-size: 1.3rem;">遞迴心智層級推進器：從《六人行》到 18 層車禍實驗</h3>
+          </div>
+          <span class="status-tag status-gold" id="rec-badge">第 4 層：成人舒適上限</span>
+        </div>
+
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: var(--space-sm) 0 var(--space-md) 0;">
+          點選不同心智層級，觀察句中描述心理狀態的動詞如何層層嵌套（計算方式：數出子句中「想、認為、知道、以為」的數量），以及為何大腦會自我坍縮。
+        </p>
+
+        <div class="btn-group" role="group" aria-label="遞迴層數選擇">
+          <button type="button" class="btn" id="rec-btn-1" onclick="setRecursionLevel(1)">1 層（3–4歲）</button>
+          <button type="button" class="btn" id="rec-btn-2" onclick="setRecursionLevel(2)">2 層（8–10歲）</button>
+          <button type="button" class="btn" id="rec-btn-3" onclick="setRecursionLevel(3)">3 層（古詩詞）</button>
+          <button type="button" class="btn btn-active" id="rec-btn-4" onclick="setRecursionLevel(4)">4 層（成人極限）</button>
+          <button type="button" class="btn" id="rec-btn-5" onclick="setRecursionLevel(5)">5 層（認知崩潰）</button>
+          <button type="button" class="btn" id="rec-btn-18" onclick="setRecursionLevel(18)">18 層（公開車禍）</button>
+        </div>
+
+        <div class="sentence-box" id="rec-sentence"></div>
+
+        <div class="lab-two-col">
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 600;">
+              <span>人類工作記憶負荷與正確率</span>
+              <span id="rec-load-label" style="font-family: var(--font-label); color: var(--secondary);">負荷 85% · 尚可掌握</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="rec-load-bar" style="width: 85%;"></div>
+            </div>
+            <p id="rec-analysis" style="font-size: 0.9375rem; margin: var(--space-sm) 0 0 0;"></p>
+          </div>
+
+          <div class="memory-compare">
+            <div class="mono-code">
+              <div style="font-weight: 700; color: var(--secondary); margin-bottom: var(--space-xs);">數位電腦：指標位址堆疊（無上限）</div>
+              <div id="rec-pc-mem"></div>
+            </div>
+            <div class="mono-code">
+              <div style="font-weight: 700; color: var(--tertiary); margin-bottom: var(--space-xs);">人類大腦：內容定址記憶（易坍縮）</div>
+              <div id="rec-brain-mem"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prose explaining Chunking & Self-evidence -->
+      <div class="prose" style="margin-bottom: var(--space-xl);">
+        <p>
+          數位電腦能輕鬆區分同一概念的多重實例，是因為它將每次「相信」存在獨立的硬體記憶體位址（如 <code style="font-family: var(--font-label);">05cffc48</code> 指向 <code style="font-family: var(--font-label);">77f9d022</code>）。但人腦採用<span class="term-slate">內容定址記憶（Content-Addressable Memory）</span>：「相信」這個概念在大腦往往由單一神經迴路標記，一旦重複嵌套，不同人的信念便容易疊合坍縮——正如杜斯妥也夫斯基與韋格納證實的「別去想北極熊」效應，限制條件本身會占據同一個神經表徵。
+        </p>
+        <p>
+          為了突破 4 層限制，人類演化出兩種作弊工具：第一是<span class="term-badge">心智組塊（Chunking）</span>，將複雜的信念嵌套打包成單一動詞，例如<strong>「詐唬」</strong>（艾美希望布萊德相信艾美相信某事，但她其實不信）、<strong>「迎合」</strong>、<strong>「猜疑」</strong>，以及「婚外情」、「醜聞」等社交腳本；第二則是仰賴<span class="term-badge">不證自明的公開性</span>。平克與德・弗雷塔斯的車禍實驗顯示：若艾德華與莎莉同時在現場目擊車禍，多數受試者即使讀不懂那句滾了足足 18 層的超級長句，仍直覺同意該命題為真。
+        </p>
+      </div>
+
+      <!-- Lab 2B: Three Classic Puzzles / Experiments -->
+      <div class="figure-card lab-wrapper" aria-labelledby="lab2b-title">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="index-num">INTERACTIVE FIG. 02B</span>
+            <h3 id="lab2b-title" style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); font-size: 1.3rem;">親手驗證「不知道也是一種資訊」與「選美預期螺旋」</h3>
+          </div>
+          <div class="btn-group" role="group" aria-label="選擇謎題或實驗">
+            <button type="button" class="btn btn-active" id="puz-tab-cheryl" onclick="setPuzzleTab('cheryl')">1. 謝麗爾的生日</button>
+            <button type="button" class="btn" id="puz-tab-spinach" onclick="setPuzzleTab('spinach')">2. 牙縫卡菠菜</button>
+            <button type="button" class="btn" id="puz-tab-beauty" onclick="setPuzzleTab('beauty')">3. 凱因斯選美賽局</button>
+          </div>
+        </div>
+
+        <!-- Puzzle 1: Cheryl's Birthday -->
+        <div id="panel-cheryl">
+          <p style="font-size: 0.9375rem; margin: 0 0 var(--space-sm) 0;">
+            謝麗爾寫下十個日期，私下告訴阿爾伯特「月份」、告訴伯納德「日期」。點選推理步驟，看兩人如何從「對方不知道」的公開發言推導出唯一答案（也可以直接點擊日期測試你的猜測）：
+          </p>
+          <div class="btn-group" style="margin-bottom: var(--space-sm);">
+            <button type="button" class="btn btn-active" id="cheryl-step-0" onclick="setCherylStep(0)">初始清單（10 天）</button>
+            <button type="button" class="btn" id="cheryl-step-1" onclick="setCherylStep(1)">步驟 1：阿爾伯特發言</button>
+            <button type="button" class="btn" id="cheryl-step-2" onclick="setCherylStep(2)">步驟 2：伯納德發言</button>
+            <button type="button" class="btn" id="cheryl-step-3" onclick="setCherylStep(3)">步驟 3：揭曉唯一答案</button>
+          </div>
+
+          <div class="cheryl-grid" id="cheryl-grid"></div>
+
+          <div class="aside-box" id="cheryl-explain">
+            <strong>初始狀態：</strong>阿爾伯特只知道橫列（月份），伯納德只知道縱行（日期）。單靠個別知識，誰能猜出來？
+          </div>
+        </div>
+
+        <!-- Puzzle 2: Spinach in the teeth -->
+        <div id="panel-spinach" style="display: none;">
+          <p style="font-size: 0.9375rem; margin: 0 0 var(--space-sm) 0;">
+            12 位心理學家共進晚餐（餐廳沒有鏡子），其中 <strong>3 位</strong>牙縫卡了顯眼的炒菠菜。大家雖看得見別人，卻不知道自己是否卡菜渣。系主任公開說：「在場至少有一位同仁齒縫卡了東西，我敲杯子之後就清潔一下吧。」點選敲杯子，觀察「無人動作」如何逐步創造新資訊：
+          </p>
+          <div class="btn-group" style="margin-bottom: var(--space-sm);">
+            <button type="button" class="btn btn-active" id="spinach-btn-0" onclick="setSpinachKnock(0)">系主任剛說完（0 下）</button>
+            <button type="button" class="btn" id="spinach-btn-1" onclick="setSpinachKnock(1)">敲第 1 下</button>
+            <button type="button" class="btn" id="spinach-btn-2" onclick="setSpinachKnock(2)">敲第 2 下</button>
+            <button type="button" class="btn btn-gold" id="spinach-btn-3" onclick="setSpinachKnock(3)">敲第 3 下</button>
+          </div>
+          <div class="seat-grid" id="spinach-seats"></div>
+          <div class="aside-box" id="spinach-explain"></div>
+        </div>
+
+        <!-- Puzzle 3: Keynes Beauty Contest / Nagel 2/3 Experiment -->
+        <div id="panel-beauty" style="display: none;">
+          <p style="font-size: 0.9375rem; margin: 0 0 var(--space-sm) 0;">
+            經濟學家羅斯瑪麗・奈格爾的經典實驗：請所有人從 <strong>0 到 100</strong> 挑一個數字，最接近「全體答案平均值的三分之二（2/3）」者獲勝。你會選哪個數字？調整滑桿送出預測，與真實受試者分布比對：
+          </p>
+
+          <div class="input-group">
+            <div class="field-block">
+              <label class="field-label" for="slider-beauty">拖曳選擇你的數字（0–100）</label>
+              <input type="range" id="slider-beauty" class="range-input" min="0" max="100" step="1" value="22" oninput="syncBeautyFromSlider(this.value)">
+            </div>
+            <div class="field-block">
+              <label class="field-label" for="num-beauty">精確數值</label>
+              <input type="number" id="num-beauty" class="num-input" min="0" max="100" step="1" value="22" oninput="syncBeautyFromNumber(this.value)">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="evaluateBeautyContest()">分析我的遞迴層級</button>
+          </div>
+
+          <div class="lab-two-col">
+            <div class="svg-stage">
+              <svg id="nagel-svg" viewBox="0 0 460 230" role="img" aria-label="奈格爾猜數字實驗真實分布圖">
+                <title>奈格爾 0 至 100 平均三分之二實驗分布</title>
+              </svg>
+            </div>
+            <div class="aside-box" id="beauty-diagnosis" style="margin-top: 0;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: COORDINATION, FOCAL POINTS, BUBBLES & CANCEL CULTURE -->
+    <section id="sec-coordination" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 03</span>
+          <span class="dossier-meta">SOCIAL DYNAMICS</span>
+        </div>
+        <span class="dossier-meta-zh">群體動員與反噬：從聚焦點到取消文化</span>
+      </div>
+
+      <h2 class="section-heading">當儀式與演算法同步了群眾預期：它能讓市場繁榮、推翻暴政，也能引爆恐慌與網暴</h2>
+      <p class="section-deck">
+        社會規模的協調不靠每個人彼此對話，而靠「聚焦點」與「公開儀式」快速生成共同知識。但同一套心智機制，也是金融泡沫與道德公審的引擎。
+      </p>
+
+      <div class="editorial-split-reverse" style="margin-bottom: var(--space-xl);">
+        <!-- Empirical Bar Comparison Chart (SVG) -->
+        <div class="figure-card">
+          <span class="index-num">FIG. 03 · EMPIRICAL BENCHMARKS</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-xs) 0; font-family: var(--font-headline); font-size: 1.2rem;">共同知識如何改寫集體行動的成功率？</h3>
+          <p style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant); margin: 0 0 var(--space-md) 0;">
+            資料來源：Thomas, DeScioli, Haque &amp; Pinker (2014) 實驗；Erica Chenoweth 非暴力抗爭歷史統計
+          </p>
+          <div class="svg-stage" style="border: none; padding: 0; background: transparent;">
+            <svg viewBox="0 0 460 270" role="img" aria-label="獵鹿賽局與抗爭成功率實證對比圖">
+              <title>實驗協作率與歷史抗爭成功率對比</title>
+              <!-- Group A: Hotdog / Stag Hunt -->
+              <text x="0" y="18" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">A. 虛擬獵鹿賽局協作比例（平克團隊實驗）</text>
+              <line x1="150" y1="30" x2="150" y2="120" stroke="var(--outline)" stroke-width="1.2"/>
+              <line x1="250" y1="30" x2="250" y2="120" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3"/>
+              <line x1="350" y1="30" x2="350" y2="120" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3"/>
+              <line x1="430" y1="30" x2="430" y2="120" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3"/>
+
+              <text x="142" y="52" text-anchor="end" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">個別知識</text>
+              <rect x="150" y="38" width="52" height="18" fill="var(--data-context)"/>
+              <text x="208" y="52" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface-variant)">&lt; 20%</text>
+
+              <text x="142" y="80" text-anchor="end" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">二／三級知識</text>
+              <rect x="150" y="66" width="145" height="18" fill="var(--data-2)"/>
+              <text x="301" y="80" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--tertiary)">~52%</text>
+
+              <text x="142" y="108" text-anchor="end" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--secondary)">公開共同知識</text>
+              <rect x="150" y="94" width="232" height="18" fill="var(--data-1)"/>
+              <text x="388" y="108" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--secondary)">&gt; 80%</text>
+
+              <!-- Divider -->
+              <line x1="0" y1="142" x2="460" y2="142" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <!-- Group B: Chenoweth -->
+              <text x="0" y="168" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">B. 挑戰政權運動成功率（二十世紀下半葉，契諾維斯）</text>
+              <line x1="150" y1="180" x2="150" y2="245" stroke="var(--outline)" stroke-width="1.2"/>
+              <line x1="250" y1="180" x2="250" y2="245" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3"/>
+              <line x1="350" y1="180" x2="350" y2="245" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3"/>
+
+              <text x="142" y="202" text-anchor="end" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">暴力武裝抗爭</text>
+              <rect x="150" y="188" width="70" height="18" fill="var(--data-4)"/>
+              <text x="226" y="202" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--data-4)">25%</text>
+
+              <text x="142" y="232" text-anchor="end" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--positive)">非暴力協調動員</text>
+              <rect x="150" y="218" width="143" height="18" fill="var(--data-3)"/>
+              <text x="299" y="232" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--positive)">51%</text>
+
+              <text x="150" y="264" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0%</text>
+              <text x="250" y="264" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">35%</text>
+              <text x="350" y="264" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">70%</text>
+              <text x="430" y="264" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">100%</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            為什麼一九八四年蘋果電腦《1984》廣告要在超級盃播出？政治學者崔時英在《理性的儀式》指出，麥金塔電腦仰賴「網路外部性」（越多人買，軟體與周邊才越多）。超級盃是全美的國民儀式：觀眾不只看到廣告，更知道幾千萬人都在看，因此能瞬間將新規格確立為<span class="term-badge">共同知識</span>。同樣的邏輯，在二〇二二年「加密盃」卻透過名人廣告哄抬「博傻預期」——當資產負債表外洩後，恐慌預期瞬間反轉為擠兌，市場蒸發兩兆美元。
+          </p>
+          <p>
+            在政治領域，這也是為何蘇聯 KGB 要逮捕發放「空白傳單」的男子、俄羅斯警方在二〇二二年逮捕高舉白紙的抗議者。獨裁者不怕人民私下抱怨，怕的是街頭示威打破<span class="term-slate">多數無知（Pluralistic Ignorance）</span>與<span class="term-slate">沉默螺旋</span>，讓人民發現彼此的不滿足以癱瘓國家機器。
+          </p>
+          <p>
+            然而在社群媒體時代，按讚與轉推讓數十億人同時手握「麻醉槍」（喬納森・海特語），集體製造共同知識。平克結合狄修里與克茲本的「結盟理論」指出：道德公審往往不在乎當事人是否真有惡意或造成傷害（如賈絲汀・薩柯的失敗反諷推文），只在乎違規點是否滿足<span class="term-badge">公開、可觀察、無法抵賴</span>三個條件——因為公開譴責是一種向強勢陣營輸誠的協調訊號，令人聯想到《正午的黑暗》、《激情年代》與《樂透》中的集體獻祭。
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Domain Matrix -->
+      <div class="figure-card" aria-labelledby="lab3-title">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="index-num">INTERACTIVE FIG. 03B</span>
+            <h3 id="lab3-title" style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); font-size: 1.25rem;">四大社會領域的共同知識運作矩陣</h3>
+          </div>
+          <div class="btn-group" role="group" aria-label="篩選社會領域">
+            <button type="button" class="btn btn-active" id="dom-btn-all" onclick="filterDomain('all')">全部領域總覽</button>
+            <button type="button" class="btn" id="dom-btn-market" onclick="filterDomain('market')">經濟與金融</button>
+            <button type="button" class="btn" id="dom-btn-politics" onclick="filterDomain('politics')">政治與革命</button>
+            <button type="button" class="btn" id="dom-btn-social" onclick="filterDomain('social')">社群公審</button>
+            <button type="button" class="btn" id="dom-btn-daily" onclick="filterDomain('daily')">語言與慣例</button>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th style="width: 16%;">領域</th>
+                <th style="width: 24%;">書中核心案例</th>
+                <th style="width: 30%;">共同知識如何建立與運作</th>
+                <th style="width: 30%;">缺乏或失控時的後果</th>
+              </tr>
+            </thead>
+            <tbody id="domain-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: RATIONAL HYPOCRISY & INDIRECT SPEECH -->
+    <section id="sec-hypocrisy" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 04</span>
+          <span class="dossier-meta">RATIONAL HYPOCRISY</span>
+        </div>
+        <span class="dossier-meta-zh">理性的虛偽：為何「不說破」才是維繫秩序的關鍵？</span>
+      </div>
+
+      <h2 class="section-heading">直白陳述是無法撤回的盧比孔河：「看破不說破」保護了友誼、體制與國際和平</h2>
+      <p class="section-deck">
+        如果共同知識這麼有用，為何人類每天還要繞彎子說話、裝聾作啞、用外交辭令粉飾太平？平克給出了顛覆性的答案：因為人際關係本身就是必須謹慎切換的協調賽局。
+      </p>
+
+      <div class="prose" style="margin-bottom: var(--space-lg);">
+        <p>
+          朋友之間可以順手載對方去機場，計程車司機則必須按錶收費；跟好友搭便車硬塞車資會很尷尬，要司機免費載客同樣失禮。每一種社會關係都建立在一套隱含權利義務的協調均衡上，而<span class="term-badge">直接語言</span>就像是跨越盧比孔河的公開信號——就像電影《當哈利碰上莎莉》裡的名言：「說出口的話，潑出去的水」（You can't take it back, it's already out there），也像《歡樂單身派對》裡喬治不敢開口說「我愛你」，怕對方沒回應時「有顆超大的馬扎丸懸在心上」。
+        </p>
+        <p>
+          平克與李（James Lee）針對「間接言談」的實驗揭露了極度精微的心理機制：當駕駛在臨檢時暗示警察「有沒有辦法現場解決」，受試者其實有高達 <strong>99%</strong> 的把握認定他想行賄。但只要沒有直白說出口，那僅僅 <strong>1% 的可推諉性（Plausible Deniability）</strong>就足以阻止雙方進入「我知道你知道我行賄」的共同知識——即便在第三方轉述的情境下，也保留了迴旋與保全面子的空間。
+        </p>
+      </div>
+
+      <!-- INTERACTIVE LAB 4: Directness vs Plausible Deniability -->
+      <div class="figure-card lab-wrapper" aria-labelledby="lab4-title">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="index-num">INTERACTIVE FIG. 04</span>
+            <h3 id="lab4-title" style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); font-size: 1.25rem;">言語直接度光譜儀：委婉暗示 vs. 直白攤牌</h3>
+          </div>
+          <div class="btn-group" role="group" aria-label="溝通模式切換">
+            <button type="button" class="btn btn-active" id="mode-indirect" onclick="setSpeechMode('indirect')">委婉暗示（抑制共同知識）</button>
+            <button type="button" class="btn" id="mode-direct" onclick="setSpeechMode('direct')">直白陳述（創造共同知識）</button>
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-bottom: var(--space-md);" role="group" aria-label="情境選擇">
+          <button type="button" class="btn btn-active" id="sc-btn-bribe" onclick="setSpeechScenario('bribe')">1. 交通臨檢試探</button>
+          <button type="button" class="btn" id="sc-btn-date" onclick="setSpeechScenario('date')">2. 曖昧關係邀約</button>
+          <button type="button" class="btn" id="sc-btn-review" onclick="setSpeechScenario('review')">3. 匿名審稿人碰面</button>
+          <button type="button" class="btn" id="sc-btn-diplomacy" onclick="setSpeechScenario('diplomacy')">4. 公共算術與戰略模糊</button>
+        </div>
+
+        <div class="speech-compare-grid">
+          <div class="speech-panel" id="panel-indirect-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <span class="status-tag status-yes">委婉 / 模糊策略</span>
+              <span class="index-num" id="ind-cert">聽者理解度：~99%</span>
+            </div>
+            <blockquote id="ind-quote" style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline); font-size: 1.15rem; color: var(--on-surface);"></blockquote>
+            <p id="ind-effect" style="font-size: 0.92rem; color: var(--on-surface-variant); margin: 0;"></p>
+          </div>
+
+          <div class="speech-panel" id="panel-direct-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <span class="status-tag status-alert">直白 / 透明攤牌</span>
+              <span class="index-num" id="dir-cert">共同知識：100% 鎖定</span>
+            </div>
+            <blockquote id="dir-quote" style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline); font-size: 1.15rem; color: var(--on-surface);"></blockquote>
+            <p id="dir-effect" style="font-size: 0.92rem; color: var(--on-surface-variant); margin: 0;"></p>
+          </div>
+        </div>
+
+        <div class="aside-box" style="margin-top: var(--space-md);" id="speech-takeaway"></div>
+      </div>
+
+      <div class="prose" style="margin-top: var(--space-xl);">
+        <p>
+          當然，抑制共同知識未必永遠是好事。橋水基金創辦人達利奧曾推行「極端透明」，要求員工公開互相評斷，結果反而造成如「公開處刑」般的恐懼與高離職率；但在政治算術與國際關係中，適度模糊卻常是和平的防波堤——政治人物避免明言「交通安全每條人命上限九百六十萬美元」，以免冒犯「人命無價」的神聖共識；以色列對核武採取戰略模糊、歐美對臺灣維持實質互動卻避免正式外交承認的象徵衝突，背後都是避免讓某些事實跨越成為不可收拾的共同知識。
+        </p>
+        <p>
+          正如英國哲學家約翰・史都華・彌爾在《論自由》所警示：審查言論的衝動，本質上源於對共同知識的恐懼。但人類的尊嚴與社會改革，同時需要能在必要時指出「房間裡有大象」的勇氣，以及知道何時該「睜隻眼閉隻眼」的社交智慧。
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 05: CONCEPTUAL METAPHORS & SOURCES -->
+    <section id="sec-lexicon" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 05</span>
+          <span class="dossier-meta">METAPHORS WE LIVE BY</span>
+        </div>
+        <span class="dossier-meta-zh">日常語言裡的概念隱喻：我們早就懂共同知識</span>
+      </div>
+
+      <h2 class="section-heading">即使沒讀過賽局理論，人類的日常成語早已把共同知識刻進語言裡</h2>
+      <p class="section-deck">
+        借用語言學家喬治・萊考夫與馬克・強生的理論：抽象的認知結構，在日常語言中總是轉化為「看得見、聽得見、潑出去」的具體隱喻。
+      </p>
+
+      <div class="lexicon-grid">
+        <article class="figure-card">
+          <span class="status-tag status-gold">創造或揭露共同知識</span>
+          <h3 style="font-family: var(--font-headline); font-size: 1.2rem; margin: var(--space-sm) 0;">「公開、顯著、無法收回」</h3>
+          <ul style="padding-left: 1.2rem; margin: 0; line-height: 1.85; color: var(--on-surface);">
+            <li><strong>說出口的話，潑出去的水</strong>（無法退回個別知識）</li>
+            <li><strong>白紙黑字 / 把話攤開來講</strong>（消除可推諉性）</li>
+            <li><strong>把事情擱在檯面上</strong>（進入眾目睽睽）</li>
+            <li><strong>一言既出，駟馬難追</strong>（建立不可逆協調點）</li>
+            <li><strong>露出馬腳 / 被打臉 / 出櫃</strong>（身分或事實公開化）</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <span class="status-tag status-no">迴避或抑制共同知識</span>
+          <h3 style="font-family: var(--font-headline); font-size: 1.2rem; margin: var(--space-sm) 0;">「視而不見、維持表面平衡」</h3>
+          <ul style="padding-left: 1.2rem; margin: 0; line-height: 1.85; color: var(--on-surface);">
+            <li><strong>房間裡有大象</strong>（所有人都知道卻絕口不提）</li>
+            <li><strong>國王的新衣</strong>（集體維持虛偽的公開共識）</li>
+            <li><strong>睜隻眼閉隻眼</strong>（容許微小違規以免破壞均衡）</li>
+            <li><strong>鴕鳥心態 / 粉飾太平</strong>（避免觸發公開制裁）</li>
+            <li><strong>懸在心上的馬扎丸</strong>（單方告白卻未獲公開回應）</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md);">
+        <div>
+          <strong style="color: var(--on-surface);">資料來源與引用文獻</strong><br>
+          史迪芬・平克（Steven Pinker）著，陳岳辰譯：《共同知識：揭開人類群體合作的邏輯，剖析經濟、政治、日常生活現象的隱藏規則》（商周出版，2025）；林益全推薦序。文內實證研究引用自 Thomas, DeScioli, Haque &amp; Pinker (2014)、Kinderman, Dunbar &amp; Bentall (1998)、Wimmer &amp; Perner、Ariel Rubinstein (1989)、Robert Aumann (1976)、Rosemary Nagel、Michael Chwe (2001) 與 Erica Chenoweth 之公開研究數據。
+        </div>
+        <div style="font-family: var(--font-label); font-size: var(--label-size); white-space: nowrap;">
+          DOSSIER EDITION · ZH-TW
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // LAB 1: Epistemic Topology & Hotdog/Plaza Simulator
+    // =========================================================
+    var currentTopoScene = 'hotdog';
+    var currentTopoLevel = 4;
+
+    var topoData = {
+      hotdog: {
+        1: {
+          code: `LEVEL 1 · PRIVATE KNOWLEDGE`,
+          heading: `送貨小夥子只私下告訴你們各自漲價`,
+          desc: `小夥子告訴烘焙師傅熱狗堡今天漲價，但沒見到肉販；他同時（或各自）有傳話管道，卻沒讓彼此知道對方知情。`,
+          checks: [
+            { label: `烘焙師知道熱狗堡漲價`, ok: true },
+            { label: `肉販知道熱狗堡漲價`, ok: true },
+            { label: `烘焙師確定「肉販也知道」`, ok: false },
+            { label: `肉販確定「烘焙師知道肉販知道」`, ok: false }
+          ],
+          rateText: `<20%`,
+          rateWidth: `18%`,
+          barColor: `var(--data-context)`,
+          outcome: `策略結果：雙方害怕落單損失，大多保守選擇「各自做雞翅與餐包」，錯失高額合作利潤。`
+        },
+        2: {
+          code: `LEVEL 2 · RECIPROCAL AWARENESS`,
+          heading: `你知道他知道，但不知道他知不知道你知道`,
+          desc: `送貨小夥子說：「熱狗堡漲價了，而且我已經通知肉販。」但他忘記告訴肉販「我等一下也會去找烘焙師」。`,
+          checks: [
+            { label: `雙方都知道漲價消息`, ok: true },
+            { label: `烘焙師知道「肉販已得知漲價」`, ok: true },
+            { label: `肉販確定「烘焙師也知道漲價」`, ok: false },
+            { label: `形成無限延伸的共同知識`, ok: false }
+          ],
+          rateText: `~52%`,
+          rateWidth: `52%`,
+          barColor: `var(--data-2)`,
+          outcome: `策略結果：受試者容易陷入「二級知識的詛咒」，略過半數的人盲目賭一把嘗試合作，仍有極高落空風險。`
+        },
+        3: {
+          code: `LEVEL 3 · INTERACTIVE KNOWLEDGE`,
+          heading: `有限遞迴：仍差最後一層閉合`,
+          desc: `小夥子通知你並說「下一站會告訴肉販你也知道了」，卻忘了向肉販確認「你已經知道我會去找他」。`,
+          checks: [
+            { label: `烘焙師知道「肉販確定烘焙師知情」`, ok: true },
+            { label: `肉販確定「烘焙師知道肉販也知情」`, ok: false },
+            { label: `魯賓斯坦電子郵件賽局陷阱`, ok: false, alert: true },
+            { label: `形成不證自明的共同知識`, ok: false }
+          ],
+          rateText: `~54%`,
+          rateWidth: `54%`,
+          barColor: `var(--data-2)`,
+          outcome: `策略結果：大腦處理到三級已經吃力，且理論上只要存在有限層斷點，理性行為者仍不應冒險合作。`
+        },
+        4: {
+          code: `LEVEL ∞ · COMMON KNOWLEDGE`,
+          heading: `市場擴音器廣播熱狗堡今天漲價`,
+          desc: `全場同時聽見廣播，每個人都目睹其他人也在點頭聆聽。不證自明事件使雙方的認知連線瞬間閉合。`,
+          checks: [
+            { label: `雙方都知道漲價消息`, ok: true },
+            { label: `雙方確定對方都聽見廣播`, ok: true },
+            { label: `無限遞迴（「下面全是烏龜」）成立`, ok: true },
+            { label: `跨越信任門檻，觸發互利協調`, ok: true }
+          ],
+          rateText: `>80%`,
+          rateWidth: `84%`,
+          barColor: `var(--data-1)`,
+          outcome: `策略結果：雙方大膽合作生產熱狗堡，獲取高額雙贏報酬（實驗整體平均取得理論最高報酬的 85%）。`
+        }
+      },
+      plaza: {
+        1: {
+          code: `HUB-AND-SPOKE · PLURALISTIC IGNORANCE`,
+          heading: `各自拉開窗簾偷看院子（圖 20 軸輻分布）`,
+          desc: `五位市民都對現狀或某事件心知肚明，但只存在「個人對事件」的單向視線，彼此看不見其他鄰居也在看。`,
+          checks: [
+            { label: `每位市民個人都看清事實`, ok: true },
+            { label: `知道鄰居也持有相同不滿`, ok: false },
+            { label: `突破「沉默螺旋 / 多數無知」`, ok: false },
+            { label: `敢於採取集體抗議行動`, ok: false }
+          ],
+          rateText: `<15%`,
+          rateWidth: `15%`,
+          barColor: `var(--data-context)`,
+          outcome: `社會後果：大家誤以為只有自己是少數異議者，選擇繼續假裝服從，體制維持表面穩定。`
+        },
+        2: {
+          code: `WHISPER NETWORK · FRAGMENTED`,
+          heading: `私下耳語傳話（局部連線）`,
+          desc: `少數鄰居私下交換抱怨，像蘇聯時期地下耳語，但不敢公開表態，仍無法確認廣場上多數人的態度。`,
+          checks: [
+            { label: `少數鄰居確認彼此想法`, ok: true },
+            { label: `全域市民彼此確認立場`, ok: false },
+            { label: `獨裁當局重點審查的風險`, ok: true, alert: true },
+            { label: `形成可號召罷工的共同知識`, ok: false }
+          ],
+          rateText: `~35%`,
+          rateWidth: `35%`,
+          barColor: `var(--data-2)`,
+          outcome: `社會後果：局部小圈子知情，但一旦有人貿然上街，仍容易被當局鎖定並各個擊破。`
+        },
+        3: {
+          code: `INDIRECT SIGNAL · BLANK FLYER`,
+          heading: `車站出現空白傳單／暗號（臨界前夕）`,
+          desc: `有人在公共場合散發白紙或戴上特殊符號，眾人意識到「大家心知肚明」，但尚未進入全面公開對視。`,
+          checks: [
+            { label: `群眾察覺普遍不滿情緒`, ok: true },
+            { label: `確定旁人也看見了同樣訊號`, ok: true },
+            { label: `明確的行動聚焦點（時間／地點）`, ok: false },
+            { label: `全員網格完全閉合`, ok: false }
+          ],
+          rateText: `~58%`,
+          rateWidth: `58%`,
+          barColor: `var(--data-2)`,
+          outcome: `社會後果：審查機關之所以急著逮捕拿白紙的人，正是為了掐斷共同知識滾雪球的引信。`
+        },
+        4: {
+          code: `POLYGONAL MESH · JOINT ATTENTION`,
+          heading: `廣場公開集會與呼喊（圖 21 多邊形網格）`,
+          desc: `所有人在廣場上彼此看見、也看見對方正在看著同一件事，視線交織成完整的多邊形網格。`,
+          checks: [
+            { label: `每個人都目睹同一公開事件`, ok: true },
+            { label: `每個人都看見所有人在場`, ok: true },
+            { label: `多數無知瞬間瓦解`, ok: true },
+            { label: `非暴力抗爭成功率達 51%（vs 暴力 25%）`, ok: true }
+          ],
+          rateText: `>85%`,
+          rateWidth: `85%`,
+          barColor: `var(--data-3)`,
+          outcome: `社會後果：先前假裝效忠的觀望者紛紛加入，群體協調一致，甚至讓十萬武裝力量無法控制拒絕合作的大多數。`
+        }
+      }
+    };
+
+    function setTopologyScene(scene) {
+      currentTopoScene = scene;
+      var btnH = document.getElementById('btn-scene-hotdog');
+      var btnP = document.getElementById('btn-scene-plaza');
+      if (btnH) btnH.className = scene === 'hotdog' ? 'btn btn-active' : 'btn';
+      if (btnP) btnP.className = scene === 'plaza' ? 'btn btn-active' : 'btn';
+      renderTopology();
+    }
+
+    function setTopologyLevel(lvl) {
+      currentTopoLevel = lvl;
+      for (var i = 1; i <= 4; i++) {
+        var b = document.getElementById('btn-lvl-' + i);
+        if (b) b.className = i === lvl ? 'btn btn-active' : 'btn';
+      }
+      renderTopology();
+    }
+
+    function renderTopology() {
+      var data = topoData[currentTopoScene][currentTopoLevel];
+      var codeEl = document.getElementById('topo-code');
+      var headEl = document.getElementById('topo-heading');
+      var descEl = document.getElementById('topo-desc');
+      var listEl = document.getElementById('topo-epistemic-list');
+      var rateTextEl = document.getElementById('topo-rate-text');
+      var rateBarEl = document.getElementById('topo-rate-bar');
+      var outcomeEl = document.getElementById('topo-outcome');
+      var svg = document.getElementById('topology-svg');
+
+      if (codeEl) codeEl.textContent = data.code;
+      if (headEl) headEl.textContent = data.heading;
+      if (descEl) descEl.textContent = data.desc;
+      if (rateTextEl) rateTextEl.textContent = data.rateText;
+      if (rateBarEl) {
+        rateBarEl.style.width = data.rateWidth;
+        rateBarEl.style.backgroundColor = data.barColor;
+      }
+      if (outcomeEl) outcomeEl.textContent = data.outcome;
+
+      if (listEl) {
+        listEl.innerHTML = data.checks.map(function(item) {
+          var cls = item.alert ? 'status-tag status-alert' : (item.ok ? 'status-tag status-yes' : 'status-tag status-no');
+          var badge = item.alert ? '風險警示' : (item.ok ? '成立 ✓' : '未成立 ✗');
+          return '<div class="epistemic-row"><span>' + item.label + '</span><span class="' + cls + '">' + badge + '</span></div>';
+        }).join('');
+      }
+
+      if (!svg) return;
+      if (currentTopoScene === 'hotdog') {
+        svg.innerHTML = buildHotdogSVG(currentTopoLevel);
+      } else {
+        svg.innerHTML = buildPlazaSVG(currentTopoLevel);
+      }
+    }
+
+    function buildHotdogSVG(lvl) {
+      var s = [];
+      s.push('<defs><marker id="arr-solid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)"/></marker>');
+      s.push('<marker id="arr-dash" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-2)"/></marker></defs>');
+
+      // Event node at top
+      var eventFill = lvl === 4 ? 'var(--primary-container)' : 'var(--surface-container)';
+      s.push('<rect x="130" y="18" width="160" height="46" rx="6" fill="' + eventFill + '" stroke="var(--outline)" stroke-width="1.5"/>');
+      s.push('<text x="210" y="38" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">事件 X：熱狗堡漲價</text>');
+      s.push('<text x="210" y="54" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">' + (lvl === 4 ? 'PUBLIC BROADCAST' : 'MESSENGER RELAY') + '</text>');
+
+      // Public wave rings if level 4
+      if (lvl === 4) {
+        s.push('<circle cx="210" cy="41" r="48" fill="none" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 4"/>');
+        s.push('<circle cx="210" cy="41" r="78" fill="none" stroke="var(--data-2)" stroke-width="1" stroke-dasharray="3 5"/>');
+      }
+
+      // Sightlines to Event
+      s.push('<line x1="175" y1="64" x2="96" y2="178" stroke="var(--data-1)" stroke-width="2" marker-end="url(#arr-solid)"/>');
+      s.push('<line x1="245" y1="64" x2="324" y2="178" stroke="var(--data-1)" stroke-width="2" marker-end="url(#arr-solid)"/>');
+
+      // Between Baker (left) and Butcher (right)
+      if (lvl === 1) {
+        s.push('<line x1="145" y1="215" x2="275" y2="215" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 4"/>');
+        s.push('<text x="210" y="205" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">彼此無連線（各看各的）</text>');
+      } else if (lvl === 2) {
+        s.push('<line x1="140" y1="215" x2="272" y2="215" stroke="var(--data-2)" stroke-width="2.5" marker-end="url(#arr-dash)"/>');
+        s.push('<text x="210" y="202" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--tertiary)">單向覺察：烘焙師知道肉販知情</text>');
+      } else if (lvl === 3) {
+        s.push('<line x1="140" y1="205" x2="272" y2="205" stroke="var(--data-2)" stroke-width="2.2" marker-end="url(#arr-dash)"/>');
+        s.push('<line x1="280" y1="228" x2="148" y2="228" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-dash)"/>');
+        s.push('<text x="210" y="193" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--tertiary)">三級交錯（差最後一層確認）</text>');
+      } else {
+        s.push('<line x1="140" y1="215" x2="280" y2="215" stroke="var(--data-1)" stroke-width="3.5" marker-start="url(#arr-solid)" marker-end="url(#arr-solid)"/>');
+        s.push('<text x="210" y="200" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--secondary)">雙向閉合三角：共同知識成立</text>');
+      }
+
+      // Baker Node
+      s.push('<rect x="30" y="182" width="110" height="66" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>');
+      s.push('<text x="85" y="208" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">烘焙師傅</text>');
+      s.push('<text x="85" y="228" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">' + (lvl === 4 ? '做熱狗麵包' : (lvl === 1 ? '保守做餐包' : '猶豫風險中')) + '</text>');
+
+      // Butcher Node
+      s.push('<rect x="280" y="182" width="110" height="66" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>');
+      s.push('<text x="335" y="208" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">肉販師傅</text>');
+      s.push('<text x="335" y="228" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">' + (lvl === 4 ? '做熱狗腸' : (lvl === 1 ? '保守做雞翅' : '猶豫風險中')) + '</text>');
+
+      return s.join('');
+    }
+
+    function buildPlazaSVG(lvl) {
+      var nodes = [
+        { x: 210, y: 42, label: '市民 A' },
+        { x: 350, y: 112, label: '市民 B' },
+        { x: 300, y: 242, label: '市民 C' },
+        { x: 120, y: 242, label: '市民 D' },
+        { x: 70, y: 112, label: '市民 E' }
+      ];
+      var cx = 210, cy = 152;
+      var s = [];
+
+      // Center event
+      var cFill = lvl === 4 ? 'var(--primary-container)' : 'var(--surface-container)';
+      s.push('<circle cx="' + cx + '" cy="' + cy + '" r="34" fill="' + cFill + '" stroke="var(--outline)" stroke-width="1.5"/>');
+      s.push('<text x="' + cx + '" y="' + (cy - 3) + '" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">事件 / 異狀</text>');
+      s.push('<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" fill="var(--on-surface-variant)">' + (lvl === 4 ? 'OPEN SQUARE' : 'WINDOW PEEK') + '</text>');
+
+      // Hub-and-spoke lines from every citizen to center event
+      nodes.forEach(function(n) {
+        s.push('<line x1="' + n.x + '" y1="' + n.y + '" x2="' + cx + '" y2="' + cy + '" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="3 3"/>');
+      });
+
+      // Mesh edges depending on level
+      if (lvl === 2) {
+        s.push('<line x1="' + nodes[0].x + '" y1="' + nodes[0].y + '" x2="' + nodes[1].x + '" y2="' + nodes[1].y + '" stroke="var(--data-2)" stroke-width="2"/>');
+        s.push('<line x1="' + nodes[3].x + '" y1="' + nodes[3].y + '" x2="' + nodes[4].x + '" y2="' + nodes[4].y + '" stroke="var(--data-2)" stroke-width="2"/>');
+      } else if (lvl === 3) {
+        for (var k = 0; k < nodes.length; k++) {
+          var next = nodes[(k + 1) % nodes.length];
+          s.push('<line x1="' + nodes[k].x + '" y1="' + nodes[k].y + '" x2="' + next.x + '" y2="' + next.y + '" stroke="var(--data-2)" stroke-width="1.8" stroke-dasharray="5 3"/>');
+        }
+      } else if (lvl === 4) {
+        for (var i = 0; i < nodes.length; i++) {
+          for (var j = i + 1; j < nodes.length; j++) {
+            s.push('<line x1="' + nodes[i].x + '" y1="' + nodes[i].y + '" x2="' + nodes[j].x + '" y2="' + nodes[j].y + '" stroke="var(--data-1)" stroke-width="1.8"/>');
+          }
+        }
+      }
+
+      // Draw citizen nodes
+      nodes.forEach(function(n) {
+        s.push('<rect x="' + (n.x - 32) + '" y="' + (n.y - 16) + '" width="64" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>');
+        s.push('<text x="' + n.x + '" y="' + (n.y + 4) + '" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-surface)">' + n.label + '</text>');
+      });
+
+      return s.join('');
+    }
+
+    // =========================================================
+    // LAB 2A: Recursive Mentalizing Stepper
+    // =========================================================
+    var recursionLevels = {
+      1: {
+        badge: `第 1 層：基礎心智理論（3–4歲萌芽）`,
+        badgeClass: `status-tag status-yes`,
+        sentence: `約翰<span class="verb-pill">想</span>在下班後去酒吧。`,
+        loadLabel: `負荷 15% · 毫不費力`,
+        loadWidth: `15%`,
+        loadColor: `var(--positive)`,
+        analysis: `僅包含單一心理狀態動詞，三至四歲幼童已能理解別人腦中有不同於自己的想法（如維默與佩納的「錯誤信念」實驗）。`,
+        pc: `05cffc48: 想(約翰, 去酒吧)`,
+        brain: `單一神經迴路啟動：<br>想（約翰 → 去酒吧）`
+      },
+      2: {
+        badge: `第 2 層：二階遞迴（8–10歲成熟）`,
+        badgeClass: `status-tag status-yes`,
+        sentence: `約翰<span class="verb-pill">認為</span>席拉<span class="verb-pill">會願意</span>陪他一起去酒吧。`,
+        loadLabel: `負荷 35% · 具體運思期掌握`,
+        loadWidth: `35%`,
+        loadColor: `var(--positive)`,
+        analysis: `需要評估「一個人如何判斷另一個人」。佩納與維默的冰淇淋餐車實驗顯示，7歲仍多數答錯，8歲過半答對，10歲幾乎 100% 掌握。`,
+        pc: `05cffc48: 認為(約翰, [77f9d022])<br>77f9d022: 願意(席拉, 去酒吧)`,
+        brain: `兩層獨立區隔：<br>約翰表徵 → 席拉意願`
+      },
+      3: {
+        badge: `第 3 層：高階社群社交（古詩詞等級）`,
+        badgeClass: `status-tag status-yes`,
+        sentence: `「所以她<span class="verb-pill">知道</span>，我會<span class="verb-pill">明白</span>，她是<span class="verb-pill">什麼意思</span>。」（少女要我問她已逝父親的求婚答覆）`,
+        loadLabel: `負荷 60% · 稍作推敲可理解`,
+        loadWidth: `60%`,
+        loadColor: `var(--data-1)`,
+        analysis: `三層心智狀態（知道 → 明白 → 意思）。只要有熟練的社交腳本輔助，成年人都能會心一笑，甚至寫成詩詞幽默。`,
+        pc: `05cffc48: 知道(她, [77f9d022])<br>77f9d022: 明白(我, [008b6f00])<br>008b6f00: 意思(她, 拒絕)`,
+        brain: `組塊輔助記憶：<br>「委婉拒絕腳本」降低負荷`
+      },
+      4: {
+        badge: `第 4 層：成人工作記憶極限`,
+        badgeClass: `status-tag status-gold`,
+        sentence: `《六人行》菲比：「不過他們不<span class="verb-pill">知道</span>我們<span class="verb-pill">知道</span>他們<span class="verb-pill">知道</span>我們<span class="verb-pill">知道了</span>！」`,
+        loadLabel: `負荷 85% · 成人表現天花板`,
+        loadWidth: `85%`,
+        loadColor: `var(--data-2)`,
+        analysis: `金德曼、鄧巴與本托（1998）實驗證實：成年大學生直到第 4 層仍游刃有餘。但這已是人類在非自然情境下處理嵌套信念的極限。`,
+        pc: `05cffc48: ~知道(他們, [77f9d022])<br>77f9d022: 知道(我們, [008b6f00])<br>008b6f00: 知道(他們, [4e7dc19a])<br>4e7dc19a: 知道(我們, 約會)`,
+        brain: `接近工作記憶極限：<br>靠「情侶惡作劇腳本」硬撐`
+      },
+      5: {
+        badge: `第 5 層：認知崩潰與表徵坍縮`,
+        badgeClass: `status-tag status-alert`,
+        sentence: `約翰<span class="verb-pill">覺得</span>潘妮<span class="verb-pill">認為</span>約翰<span class="verb-pill">想要</span>潘妮去<span class="verb-pill">猜測</span>席拉<span class="verb-pill">打算</span>怎麼做。`,
+        loadLabel: `負荷 100% · 正確率驟降`,
+        loadWidth: `100%`,
+        loadColor: `var(--error)`,
+        analysis: `受試者成績在第 5 層斷崖式下跌！因為人腦缺乏電腦的指標位址，「認為／知道」重複啟動同一迴路，導致表徵自我坍縮成一團迷霧。`,
+        pc: `電腦毫無壓力：<br>僅需多分配一格位址 [9a12ef01]`,
+        brain: `表徵自我坍縮！<br>相信(約翰&amp;潘妮&amp;席拉, [模糊一片])`
+      },
+      18: {
+        badge: `18 層跳躍：不證自明破解無限迴圈`,
+        badgeClass: `status-tag status-yes`,
+        sentence: `莎莉<span class="verb-pill">知道</span>我<span class="verb-pill">察覺</span>她<span class="verb-pill">理解</span>我<span class="verb-pill">明白</span>她<span class="verb-pill">知曉</span>……（共 18 層）……我<span class="verb-pill">察覺</span>車禍發生。`,
+        loadLabel: `公開現場負荷 10% · 直覺判讀為真`,
+        loadWidth: `20%`,
+        loadColor: `var(--positive)`,
+        analysis: `平克與德・弗雷塔斯實驗：沒有人能逐字剖析這 18 層長句；但只要車禍是在兩人面前公開發生，受試者就會立刻同意這句話是對的——直接跳躍成共同知識！`,
+        pc: `自反定點符號 (n)：<br>雙方知道 X 且雙方知道 (n)`,
+        brain: `繞過遞迴運算：<br>直接感知「公開／眾目睽睽」`
+      }
+    };
+
+    function setRecursionLevel(lvl) {
+      var info = recursionLevels[lvl];
+      if (!info) return;
+
+      [1, 2, 3, 4, 5, 18].forEach(function(id) {
+        var btn = document.getElementById('rec-btn-' + id);
+        if (btn) btn.className = id === lvl ? 'btn btn-active' : 'btn';
+      });
+
+      var badgeEl = document.getElementById('rec-badge');
+      var sentEl = document.getElementById('rec-sentence');
+      var loadLblEl = document.getElementById('rec-load-label');
+      var loadBarEl = document.getElementById('rec-load-bar');
+      var anaEl = document.getElementById('rec-analysis');
+      var pcEl = document.getElementById('rec-pc-mem');
+      var brEl = document.getElementById('rec-brain-mem');
+
+      if (badgeEl) {
+        badgeEl.textContent = info.badge;
+        badgeEl.className = info.badgeClass;
+      }
+      if (sentEl) sentEl.innerHTML = info.sentence;
+      if (loadLblEl) loadLblEl.textContent = info.loadLabel;
+      if (loadBarEl) {
+        loadBarEl.style.width = info.loadWidth;
+        loadBarEl.style.backgroundColor = info.loadColor;
+      }
+      if (anaEl) anaEl.textContent = info.analysis;
+      if (pcEl) pcEl.innerHTML = info.pc;
+      if (brEl) brEl.innerHTML = info.brain;
+    }
+
+    // =========================================================
+    // LAB 2B: Puzzles (Cheryl, Spinach, Nagel Beauty Contest)
+    // =========================================================
+    function setPuzzleTab(tab) {
+      ['cheryl', 'spinach', 'beauty'].forEach(function(t) {
+        var btn = document.getElementById('puz-tab-' + t);
+        var panel = document.getElementById('panel-' + t);
+        if (btn) btn.className = t === tab ? 'btn btn-active' : 'btn';
+        if (panel) panel.style.display = t === tab ? 'block' : 'none';
+      });
+    }
+
+    // 1. Cheryl's Birthday
+    var cherylDates = [
+      { id: '0515', m: 5, d: 15, label: '5月15日' },
+      { id: '0516', m: 5, d: 16, label: '5月16日' },
+      { id: '0519', m: 5, d: 19, label: '5月19日' },
+      { id: '0617', m: 6, d: 17, label: '6月17日' },
+      { id: '0618', m: 6, d: 18, label: '6月18日' },
+      { id: '0714', m: 7, d: 14, label: '7月14日' },
+      { id: '0716', m: 7, d: 16, label: '7月16日' },
+      { id: '0814', m: 8, d: 14, label: '8月14日' },
+      { id: '0815', m: 8, d: 15, label: '8月15日' },
+      { id: '0817', m: 8, d: 17, label: '8月17日' }
+    ];
+    var cherylStepExplain = [
+      `<strong>初始清單（10 個可能日期）：</strong>只有 5月19日 的「19」與 6月18日 的「18」在整個表格中只出現一次。光靠「知道月份」或「知道日期」的個別知識，兩人都猜不出來嗎？`,
+      `<strong>步驟 1 — 阿爾伯特：「我不知道，但我知道伯納德也不知道。」</strong><br>伯納德知道日期；若答案是 18 或 19，他立刻就能猜中。阿爾伯特僅憑「月份」就能斷言伯納德絕對不知道，代表月份絕對不是包含 18 或 19 的 <strong>5月或 6月</strong>！兩者整排刪除。`,
+      `<strong>步驟 2 — 伯納德：「本來我不知道，但是現在我知道了。」</strong><br>既然大家都聽見阿爾伯特的話、同步排除了 5月與 6月，剩下的候選日期只剩 7月14、7月16、8月14、8月15、8月17。伯納德靠著手上的「日期」馬上確定答案，代表日期不可能是出現兩次的 <strong>14 日</strong>！`,
+      `<strong>步驟 3 — 阿爾伯特：「嗯，現在我也知道了！」</strong><br>阿爾伯特排除 14 日後，手上只知道月份就能確定唯一答案——如果是 8 月，還會剩下 8/15 與 8/17 兩個選項無法決定；因此月份必然是 <strong>7月</strong>，唯一正解為 <strong>7月16日</strong>！`
+    ];
+    var currentCherylStep = 0;
+
+    function setCherylStep(step) {
+      currentCherylStep = step;
+      for (var i = 0; i <= 3; i++) {
+        var btn = document.getElementById('cheryl-step-' + i);
+        if (btn) btn.className = i === step ? 'btn btn-active' : 'btn';
+      }
+      renderCherylGrid();
+    }
+
+    function checkCherylGuess(id) {
+      var expEl = document.getElementById('cheryl-explain');
+      if (!expEl) return;
+      if (id === '0716') {
+        expEl.innerHTML = '<strong>答對了！就是 7月16日。</strong>試著切換上方步驟 1 到 3，看兩人如何利用彼此「不知道」的公開知識完成遞迴推論。';
+      } else {
+        expEl.innerHTML = '<strong>還不是這一天：</strong>試著點選上方的「步驟 1 → 步驟 2 → 步驟 3」，觀察兩人的對話如何一步步排除整個月份與重複日期。';
+      }
+    }
+
+    function renderCherylGrid() {
+      var grid = document.getElementById('cheryl-grid');
+      var exp = document.getElementById('cheryl-explain');
+      if (!grid) return;
+
+      grid.innerHTML = cherylDates.map(function(item) {
+        var eliminated = false;
+        if (currentCherylStep >= 1 && (item.m === 5 || item.m === 6)) eliminated = true;
+        if (currentCherylStep >= 2 && item.d === 14) eliminated = true;
+        if (currentCherylStep >= 3 && item.m === 8) eliminated = true;
+        var winner = currentCherylStep === 3 && item.id === '0716';
+        var cls = 'date-cell' + (eliminated ? ' eliminated' : '') + (winner ? ' winner' : '');
+        return '<button type="button" class="' + cls + '" onclick="checkCherylGuess(\'' + item.id + '\')">' + item.label + '</button>';
+      }).join('');
+
+      if (exp) exp.innerHTML = cherylStepExplain[currentCherylStep];
+    }
+
+    // 2. Spinach in the Teeth
+    var spinachExplain = [
+      `<strong>0 下（系主任剛開口）：</strong>3 位卡菜渣的心理學家（#2、#5、#9）各自都能看見「其他兩位同事」牙縫有菜渣，所以心想「至少有一人卡菜渣我早知道了」。但系主任的話把「至少一人卡菜渣」變成了<strong>全員皆知的共同知識</strong>。`,
+      `<strong>敲第 1 下 — 沒人剔牙：</strong>如果全場只有 1 個人卡菜渣，那位學者環顧四周會發現「其他人牙齒全都是乾淨的」，便會立刻在第一下推論出自己卡了菜渣並動手清理。<strong>第一下無人動作，這本身就向所有人公告：「卡菜渣的人至少有 2 位！」</strong>`,
+      `<strong>敲第 2 下 — 依然沒人剔牙：</strong>如果有 2 位卡菜渣，每位有菜渣的人都只看得到另 1 位有菜渣；既然第一下那位沒動手，第二下兩人就該意識到「原來我也卡了菜渣！」而同時剔牙。<strong>第二下依舊安靜，意味著：「卡菜渣的人至少有 3 位！」</strong>`,
+      `<strong>敲第 3 下 — 三位卡菠菜者同時剔牙！</strong><br>#2、#5、#9 各自環顧全場，都只看見「另外 2 位」同事卡了菜渣；既然確定全場至少有 3 位，第 3 位必定是自己！三位心理學家在第三聲清脆敲擊時同步清潔牙縫。`
+    ];
+
+    function setSpinachKnock(knock) {
+      for (var i = 0; i <= 3; i++) {
+        var btn = document.getElementById('spinach-btn-' + i);
+        if (btn) btn.className = i === knock ? (i === 3 ? 'btn btn-gold' : 'btn btn-active') : 'btn';
+      }
+      var seats = document.getElementById('spinach-seats');
+      var exp = document.getElementById('spinach-explain');
+      if (exp) exp.innerHTML = spinachExplain[knock];
+      if (!seats) return;
+
+      var spinachSet = { 2: true, 5: true, 9: true };
+      var html = [];
+      for (var n = 1; n <= 12; n++) {
+        var has = !!spinachSet[n];
+        var wiped = has && knock === 3;
+        var cls = 'seat-card' + (wiped ? ' wiped' : (has ? ' has-spinach' : ''));
+        var status = wiped ? '第 3 下同時剔牙！' : (has ? '卡菠菜（自以為看見 2 人）' : '牙齒乾淨（看見 3 人）');
+        html.push('<div class="' + cls + '"><span class="index-num">學者 #' + (n < 10 ? '0' + n : n) + '</span><span style="font-weight: 600;">' + status + '</span></div>');
+      }
+      seats.innerHTML = html.join('');
+    }
+
+    // 3. Beauty Contest (Nagel)
+    function syncBeautyFromSlider(val) {
+      var num = document.getElementById('num-beauty');
+      if (num) num.value = val;
+      evaluateBeautyContest();
+    }
+    function syncBeautyFromNumber(val) {
+      var clamped = Math.max(0, Math.min(100, Number(val) || 0));
+      var slider = document.getElementById('slider-beauty');
+      if (slider) slider.value = clamped;
+      evaluateBeautyContest();
+    }
+
+    function evaluateBeautyContest() {
+      var numEl = document.getElementById('num-beauty');
+      var diagEl = document.getElementById('beauty-diagnosis');
+      var svg = document.getElementById('nagel-svg');
+      var val = numEl ? Math.max(0, Math.min(100, Number(numEl.value) || 0)) : 22;
+
+      var levelText = '';
+      var detail = '';
+      if (val >= 45) {
+        levelText = '接近第 0 層（未經遞迴調整）';
+        detail = '你假設群體接近隨機均勻分布（平均約 50），甚至高於 50 的 2/3（33.33）。在奈格爾實驗中，多數受試者會比你猜得更低。';
+      } else if (val >= 28 && val < 45) {
+        levelText = '第 1 層遞迴（50 × 2/3 ≈ 33.33）';
+        detail = '你領先了「隨機亂猜的群眾」一步！實驗中大批受試者停留在 33 附近，全體真實平均為 36.73，顯示多數人只多想了一層。';
+      } else if (val >= 16 && val < 28) {
+        levelText = '第 2 層遞迴（33.33 × 2/3 ≈ 22.22）';
+        detail = '你在真實實驗室中最具優勢！你預判大家會猜 33，再乘以 2/3 來到 22 左右——這正是實驗室受試者的第二大高峰，也是擊敗有限理性人群的最佳策略。';
+      } else if (val > 3 && val < 16) {
+        levelText = '第 3–4 層深度遞迴（14.8 → 9.9）';
+        detail = '你推敲得比絕大多數人更深，但要小心「太聰明反而吃虧」：實驗室中 10 以下的答案極少，過度理性反而可能低於真實平均的 2/3。';
+      } else {
+        levelText = '完全理性納許均衡（0）';
+        detail = '在「所有人完全理性且為共同知識」的理論世界，反覆乘以 2/3 的唯一均衡解確實是 0。然而在報紙真實競賽中僅約 15% 人選 0，因此選 0 反而無法獲勝！';
+      }
+
+      if (diagEl) {
+        diagEl.innerHTML = '<div class="index-num">你的選擇：' + val + '</div>' +
+          '<h4 style="margin: var(--space-xs) 0; color: var(--secondary); font-size: 1.05rem;">' + levelText + '</h4>' +
+          '<p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">' + detail + '</p>';
+      }
+
+      if (!svg) return;
+      // Draw Nagel distribution curve & markers
+      var xMap = function(v) { return 36 + (v / 100) * 396; };
+      var userX = xMap(val);
+      var s = [];
+      s.push('<line x1="36" y1="185" x2="432" y2="185" stroke="var(--outline)" stroke-width="1.5"/>');
+      // Reference lines
+      s.push('<line x1="' + xMap(0) + '" y1="30" x2="' + xMap(0) + '" y2="185" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>');
+      s.push('<line x1="' + xMap(22.2) + '" y1="30" x2="' + xMap(22.2) + '" y2="185" stroke="var(--data-3)" stroke-width="1.5" stroke-dasharray="3 3"/>');
+      s.push('<line x1="' + xMap(33.3) + '" y1="30" x2="' + xMap(33.3) + '" y2="185" stroke="var(--data-1)" stroke-width="1.5" stroke-dasharray="3 3"/>');
+      s.push('<line x1="' + xMap(36.73) + '" y1="55" x2="' + xMap(36.73) + '" y2="185" stroke="var(--data-context)" stroke-width="1.5"/>');
+
+      // Stylized empirical histogram peaks at 33, 22, 50, and ~15% at 0 in newspaper contest
+      var bins = [
+        { x: 0, h: 32, c: 'var(--data-context)' },
+        { x: 10, h: 16, c: 'var(--data-context)' },
+        { x: 15, h: 28, c: 'var(--data-context)' },
+        { x: 22, h: 98, c: 'var(--data-3)' },
+        { x: 27, h: 52, c: 'var(--data-context)' },
+        { x: 33, h: 122, c: 'var(--data-1)' },
+        { x: 40, h: 64, c: 'var(--data-context)' },
+        { x: 50, h: 56, c: 'var(--data-context)' },
+        { x: 66, h: 24, c: 'var(--data-context)' },
+        { x: 80, h: 10, c: 'var(--data-context)' }
+      ];
+      bins.forEach(function(b) {
+        var bx = xMap(b.x) - 9;
+        s.push('<rect x="' + bx + '" y="' + (185 - b.h) + '" width="18" height="' + b.h + '" fill="' + b.c + '" opacity="0.85"/>');
+      });
+
+      // Labels for peaks
+      s.push('<text x="' + xMap(22.2) + '" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--positive)">L2: 22.2</text>');
+      s.push('<text x="' + xMap(33.3) + '" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--secondary)">L1: 33.3</text>');
+      s.push('<text x="' + xMap(36.7) + '" y="48" text-anchor="start" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">實驗平均 36.73</text>');
+
+      // User marker
+      s.push('<line x1="' + userX + '" y1="40" x2="' + userX + '" y2="185" stroke="var(--data-2)" stroke-width="3"/>');
+      s.push('<circle cx="' + userX + '" cy="40" r="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>');
+      s.push('<text x="' + Math.min(400, Math.max(60, userX)) + '" y="30" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--tertiary)">你: ' + val + '</text>');
+
+      // X-axis ticks
+      [0, 25, 50, 75, 100].forEach(function(t) {
+        s.push('<text x="' + xMap(t) + '" y="205" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">' + t + '</text>');
+      });
+      s.push('<text x="234" y="222" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">選擇數值（0 = 完全理性均衡 / 實驗集中於 22 與 33）</text>');
+
+      svg.innerHTML = s.join('');
+    }
+
+    // =========================================================
+    // LAB 3: Social Domains Matrix
+    // =========================================================
+    var domainRows = [
+      {
+        cat: 'market',
+        catLabel: '經濟與金融',
+        cases: '紙幣流通、蘋果 1984 超級盃廣告、2022 FTX 加密盃崩盤',
+        how: '高能見度的國民儀式（超級盃）與公開帳本（區塊鏈）迅速建立共同預期，解決「網路外部性」與買賣雙方互信。',
+        fail: '當支撐價格的「共同預期」出現破口（如 FTX 資產負債表外洩），所有投資人預期他人恐懼脫手，瞬間引發擠兌與 2 兆美元崩盤。'
+      },
+      {
+        cat: 'politics',
+        catLabel: '政治與革命',
+        cases: '莫斯科白紙傳單笑話、2022 俄羅斯白紙抗議、非暴力抗爭（51% vs 25%）',
+        how: '公共集會與顯著抗議符號讓民眾「看見彼此都在場」，瞬間打破多數無知與沉默螺旋，形成協調罷工與抵制。',
+        fail: '極權審查者專注刪除「協同行動資訊」並懲處看似無害的集體動作（拍手、舉白紙），刻意將不滿鎖死在個別知識層級。'
+      },
+      {
+        cat: 'social',
+        catLabel: '社群公審',
+        cases: '賈絲汀・薩柯推文風波（2013）、學術界與職場取消文化',
+        how: '病毒式轉推創造近似共同知識的氛圍；公開懲罰使違規制裁本身成為共同知識，並成為旁觀者「選邊站、向陣營輸誠」的聚焦點。',
+        fail: '群眾忽略說話者的真實意圖與實際傷害，只獵捕「公開、可觀察、無法抵賴」的表面破綻，演變為現代數位版集體獻祭。'
+      },
+      {
+        cat: 'daily',
+        catLabel: '語言與慣例',
+        cases: '「鹽巴 / 胡椒」詞義、幼兒學 mef 實驗、靠右行駛、中央車站會合',
+        how: '三歲幼童即默認詞彙意義是語言社群的共同知識；反覆出現的會合困境透過「聚焦點」固化為社會慣例。',
+        fail: '若失去共同聚焦點（如手機沒電又未約定咖啡廳），即使雙方目標完全一致、沒有利益衝突，依然會陷入無解的猜想迴圈。'
+      }
+    ];
+
+    function filterDomain(cat) {
+      ['all', 'market', 'politics', 'social', 'daily'].forEach(function(id) {
+        var btn = document.getElementById('dom-btn-' + id);
+        if (btn) btn.className = id === cat ? 'btn btn-active' : 'btn';
+      });
+      var tbody = document.getElementById('domain-tbody');
+      if (!tbody) return;
+      var filtered = cat === 'all' ? domainRows : domainRows.filter(function(r) { return r.cat === cat; });
+      tbody.innerHTML = filtered.map(function(r) {
+        return '<tr>' +
+          '<td><span class="status-tag status-gold">' + r.catLabel + '</span></td>' +
+          '<td><strong>' + r.cases + '</strong></td>' +
+          '<td>' + r.how + '</td>' +
+          '<td>' + r.fail + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    // =========================================================
+    // LAB 4: Directness vs Plausible Deniability
+    // =========================================================
+    var currentSpeechMode = 'indirect';
+    var currentSpeechScenario = 'bribe';
+
+    var speechData = {
+      bribe: {
+        indQuote: `「警官，有沒有什麼辦法可以讓我們在現場就解決這件事？」`,
+        indEffect: `保留 1% 的「可推諉性」。警察若正直可裝作沒聽懂，雙方各自保住體面與法律安全；即使受試者 99% 確定意圖是行賄，仍未成為無法抵賴的共同知識。`,
+        dirQuote: `「這張罰單算了，我直接給你五千元現金，你放我走。」`,
+        dirEffect: `跨過盧比孔河！行賄意圖瞬間成為雙方的共同知識（且第三方在場也能無損還原），警察若不逮捕即淪為同謀，再無裝傻空間。`,
+        takeaway: `<strong>實驗發現（平克與李）：</strong>行為實驗中即使駕駛措詞迂迴，受試者仍 99% 確信他在行賄；但只要沒直白說出，那 1% 的緩衝就阻止了「我確定你知道我確定你知道」的共同知識成立。`
+      },
+      date: {
+        indQuote: `「時間還早，要不要上來喝杯咖啡再走？」`,
+        indEffect: `字面上維持「朋友關係」模型，讓對方能用「太晚了、明天要早起」優雅拒絕，免除尷尬並保存原本的友誼。`,
+        dirQuote: `「我現在想帶你回家發生性關係，你願意嗎？」`,
+        dirEffect: `強迫雙方立即在「同意升級」或「公開拒絕」之間二選一。一旦遭到拒絕，原本的友好關係極可能因為共同知識的尷尬而破裂（如同喬治心上懸著馬扎丸）。`,
+        takeaway: `<strong>關係轉換成本：</strong>友誼與親密關係是截然不同的協調均衡。間接邀約讓雙方得以先在腦中試探意願，不必在尚未達成共識前掀翻桌子。`
+      },
+      review: {
+        indQuote: `同行埋怨匿名審稿人太苛刻，寫審稿意見的你笑著附和：「真的嗎？學界有時確實如此。」`,
+        indEffect: `只要「看破不說破」（或假裝不知道對方已經猜到），就能繼續在同一個學術圈自在共事，不必承受終生尷尬。`,
+        dirQuote: `對方突然停下來盯著你問：「等一下，那段話是你寫的吧？」兩人四目交接。`,
+        dirEffect: `眼神交會使「真實身分」與「彼此心知肚明」同時成為共同知識，再也無法假裝不知情，只能靠公開道歉或自嘲補救。`,
+        takeaway: `<strong>自我意識情緒的邏輯：</strong>湯瑪斯、狄修里與平克證實，羞恥、尷尬與內疚正是由「共同知識」觸發的信號——在交錯知識階段，人還會試圖掩飾；一旦被徹底看穿，就必須公開表態以重建協調。`
+      },
+      diplomacy: {
+        indQuote: `「人命無價！我們將不惜一切代價保護每一位國民的安全。」／ 維持外交戰略模糊。`,
+        indEffect: `避免把有限預算下「一條人命統計價值約 960 萬美元」的殘酷算術或象徵性冒犯攤在陽光下，維持社會團結與國際和平緩衝。`,
+        dirQuote: `「政府決議每條人命安全投資上限為 960 萬美元，超過即不予撥款。」`,
+        dirEffect: `將「世俗金錢」與「神聖價值」公開對價成為共同知識，會立即引發道德公憤與政治動盪；在國際關係上亦可能因「保全顏面」逼迫對手開戰。`,
+        takeaway: `<strong>理性虛偽的界線：</strong>公共治理常是不讓取捨成為共同知識的藝術。然而，當體制在虛偽下隱藏嚴重不公義時，仍需要像〈國王的新衣〉裡的小男孩般直指真相，推動制度革新。`
+      }
+    };
+
+    function setSpeechMode(mode) {
+      currentSpeechMode = mode;
+      var bInd = document.getElementById('mode-indirect');
+      var bDir = document.getElementById('mode-direct');
+      if (bInd) bInd.className = mode === 'indirect' ? 'btn btn-active' : 'btn';
+      if (bDir) bDir.className = mode === 'direct' ? 'btn btn-active' : 'btn';
+      renderSpeech();
+    }
+
+    function setSpeechScenario(sc) {
+      currentSpeechScenario = sc;
+      ['bribe', 'date', 'review', 'diplomacy'].forEach(function(id) {
+        var btn = document.getElementById('sc-btn-' + id);
+        if (btn) btn.className = id === sc ? 'btn btn-active' : 'btn';
+      });
+      renderSpeech();
+    }
+
+    function renderSpeech() {
+      var d = speechData[currentSpeechScenario];
+      if (!d) return;
+      var iq = document.getElementById('ind-quote');
+      var ie = document.getElementById('ind-effect');
+      var dq = document.getElementById('dir-quote');
+      var de = document.getElementById('dir-effect');
+      var tk = document.getElementById('speech-takeaway');
+      var pInd = document.getElementById('panel-indirect-box');
+      var pDir = document.getElementById('panel-direct-box');
+
+      if (iq) iq.textContent = d.indQuote;
+      if (ie) ie.textContent = d.indEffect;
+      if (dq) dq.textContent = d.dirQuote;
+      if (de) de.textContent = d.dirEffect;
+      if (tk) tk.innerHTML = d.takeaway;
+
+      if (pInd) pInd.className = currentSpeechMode === 'indirect' ? 'speech-panel active-panel' : 'speech-panel';
+      if (pDir) pDir.className = currentSpeechMode === 'direct' ? 'speech-panel active-panel' : 'speech-panel';
+    }
+
+    // =========================================================
+    // INIT & SCROLL REVEAL
+    // =========================================================
+    function initPage() {
+      renderTopology();
+      setRecursionLevel(4);
+      renderCherylGrid();
+      setSpinachKnock(0);
+      evaluateBeautyContest();
+      filterDomain('all');
+      renderSpeech();
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        var sections = document.querySelectorAll('.reveal-section');
+        sections.forEach(function(el) {
+          el.classList.add('reveal-pending');
+        });
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('reveal-pending');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        sections.forEach(function(el) {
+          observer.observe(el);
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initPage);
+  </script>
+</body>
+</html>
